@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #F5F1ED;
+  color: #2C2C2C;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Selection ───────────────────────────────────────────── */
+::selection {
+  background: rgba(212, 165, 116, 0.25);
+  color: #2C2C2C;
+}
+
+/* ─── Custom scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: #F5F1ED; }
+::-webkit-scrollbar-thumb  { background: #D4A574; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #C09458; }
+
+/* ─── Typography utilities ────────────────────────────────── */
+.font-playfair   { font-family: var(--font-playfair), Georgia, serif; }
+.font-cormorant  { font-family: var(--font-cormorant), Georgia, serif; }
+
+/* ─── Premium button base ─────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center gap-3 px-8 py-4 bg-charcoal text-cream text-xs font-inter font-medium tracking-widest uppercase transition-all duration-300;
+  letter-spacing: 0.18em;
+}
+.btn-primary:hover {
+  @apply bg-rose-gold text-charcoal;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(212, 165, 116, 0.3);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  @apply inline-flex items-center gap-3 px-8 py-4 border border-charcoal text-charcoal text-xs font-inter font-medium tracking-widest uppercase transition-all duration-300;
+  letter-spacing: 0.18em;
+}
+.btn-outline:hover {
+  @apply border-rose-gold text-rose-gold;
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  @apply inline-flex items-center gap-3 px-8 py-4 bg-rose-gold text-cream text-xs font-inter font-medium uppercase transition-all duration-300;
+  letter-spacing: 0.18em;
+}
+.btn-gold:hover {
+  @apply bg-rose-dark;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(212, 165, 116, 0.35);
+}
+
+/* ─── Section label ───────────────────────────────────────── */
+.section-label {
+  @apply text-rose-gold font-inter text-xs font-medium uppercase tracking-widest2;
+}
+
+/* ─── Divider ─────────────────────────────────────────────── */
+.divider-gold {
+  @apply w-12 h-px bg-rose-gold;
+}
+
+/* ─── Animations ──────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Product card ────────────────────────────────────────── */
+.product-card-img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .product-card-img { transform: scale(1.05); }
+
+/* ─── Input ───────────────────────────────────────────────── */
+.input-luxury {
+  @apply w-full bg-transparent border border-border-light px-5 py-4 text-sm font-inter text-charcoal placeholder:text-muted outline-none transition-all duration-300;
+}
+.input-luxury:focus {
+  border-color: #D4A574;
+  box-shadow: 0 0 0 3px rgba(212,165,116,0.12);
+}
+
+/* ─── Cart badge ──────────────────────────────────────────── */
+.cart-badge {
+  @apply absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-gold text-cream text-[9px] font-medium flex items-center justify-center;
+}
+
+/* ─── Gradient overlays ───────────────────────────────────── */
+.overlay-warm {
+  background: linear-gradient(to bottom, transparent 40%, rgba(245,241,237,0.95) 100%);
+}
+.py-18 { padding-top: 4.5rem; padding-bottom: 4.5rem; }
